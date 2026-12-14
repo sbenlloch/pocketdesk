@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Design
+- A calmer, more human look: warm paper and charcoal neutrals, one ink-blue accent, flat surfaces and thin lines instead of gradients and glow.
+- Light and dark themes that follow the system setting (or `POCKETDESK_THEME=light|dark`), with contrast checked in tests.
+- Quieter welcome screen, plain list selection and new logo.
+
 ## 1.0.0 - 2026-12-14
 
 First public release.

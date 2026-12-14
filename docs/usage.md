@@ -1,10 +1,10 @@
 # Usage guide
 
-![Pocketdesk running Android 14](assets/hero.png)
+![Pocketdesk running Android 14](assets/hero-light.png)
 
 1. **Create a device.** Choose a screen profile and an Android image. Every profile works with any compatible image installed in your SDK.
 
-   ![New device dialog](assets/new-device.png)
+   ![New device dialog](assets/new-device-light.png)
 
 2. **Press Start Android.** If another device is already running, press **Start in another window** to open an independent session. Each device has its own window, data, volume and log. **Show device** focuses a session that already exists. Closing a window stops that Android only; other sessions keep running. Use the mouse, drag gestures and the basic keyboard on the viewer. The bottom bar offers Back, Home, Recent apps and rotation. Press **F11** for full screen and **Esc** to leave it.
 3. **Install apps.** Drop one or more APKs onto the screen or use **Install APK…**. Open the app from the library or from Android.
@@ -37,7 +37,7 @@ For smooth use, enable virtualisation in your firmware and make sure your user c
 
 ## GPU, diagnostics and controls
 
-![Settings menu](assets/settings.png)
+![Settings menu](assets/settings-light.png)
 
 In the settings menu choose **Automatic**, **Host GPU** or **Software** for Android graphics. The change applies at the device's next start. If the host GPU fails to boot, select Automatic or Software and check the log. CPU KVM acceleration is checked separately. [Emulator graphics acceleration](https://developer.android.com/studio/run/emulator-acceleration).
 

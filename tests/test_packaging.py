@@ -69,6 +69,9 @@ class DebianPackageTests(unittest.TestCase):
                      "./usr/share/applications/io.pocketdesk.Pocketdesk.desktop",
                      "./usr/share/icons/hicolor/scalable/apps/io.pocketdesk.Pocketdesk.svg",
                      "./usr/lib/pocketdesk/pocketdesk/assets/logo.svg",
+                     "./usr/lib/pocketdesk/pocketdesk/themes/light.css",
+                     "./usr/lib/pocketdesk/pocketdesk/themes/dark.css",
+                     "./usr/lib/pocketdesk/pocketdesk/theme.py",
                      "./usr/share/doc/pocketdesk/LICENSE",
                      "./usr/share/doc/pocketdesk/copyright",
                      "./usr/share/doc/pocketdesk/COMMERCIAL.md"):

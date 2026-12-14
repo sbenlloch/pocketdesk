@@ -17,6 +17,7 @@ try:
 except (ImportError, ValueError):
     raise SystemExit("Install python3-gi, python3-gi-cairo and gir1.2-gtk-3.0. Use the system Python.")
 
+from . import theme as theme_module
 from .display import Display, VIDEO_MODES
 from .studio import (ASSETS, AUDIO_BACKENDS, AVDS, DATA, GPU_MODES, NAMES, PROFILES, RESOLUTION_MODES, UI_SCALES,
                     Studio, StudioError)
@@ -65,6 +66,8 @@ def button(text, callback, style=None):
 
 
 class Window(Gtk.ApplicationWindow):
+    screen_rgb = (.09, .086, .078)
+
     def __init__(self, app, studio):
         super().__init__(application=app, title="Pocketdesk")
         self.set_default_size(1200, 770)
@@ -100,8 +103,7 @@ class Window(Gtk.ApplicationWindow):
         self.connect("key-press-event", self.global_key)
         self.connect("window-state-event", self.window_state_changed)
 
-        self.header = Gtk.HeaderBar(show_close_button=True, title="Pocketdesk",
-                                    subtitle="Android on your Linux desktop")
+        self.header = Gtk.HeaderBar(show_close_button=True, title="Pocketdesk")
         self.header.set_decoration_layout(":minimize,maximize,close")
         self.set_titlebar(self.header)
         mark = logo_pixbuf(28)
@@ -381,9 +383,9 @@ class Window(Gtk.ApplicationWindow):
         self.boot_spinner.set_size_request(38, 38)
         self.boot_spinner.set_no_show_all(True)
         self.placeholder.pack_start(self.boot_spinner, False, False, 0)
-        self.empty_title = label("Android, on your desktop", "display-title")
+        self.empty_title = label("Welcome to Pocketdesk", "display-title")
         self.empty_title.set_xalign(.5)
-        self.empty_detail = label("Create a device or pick one from the library to start Android.")
+        self.empty_detail = label("Make a device, start it, then drop in an APK.", "muted")
         self.empty_detail.set_xalign(.5)
         self.empty_detail.set_line_wrap(True)
         self.empty_detail.set_max_width_chars(44)
@@ -934,11 +936,11 @@ class Window(Gtk.ApplicationWindow):
         self.placeholder.set_visible(self.pixbuf is None)
         if self.pixbuf is None:
             session = self.display.session
-            title = ("Android, on your desktop" if not active else "Waiting for video…" if serial
+            title = ("Welcome to Pocketdesk" if not active else "Waiting for video…" if serial
                      else (self.studio.phase or "Booting Android") + "…")
             elapsed = time.monotonic() - self.studio.started_at if active and self.studio.started_at else 0
             detail = ("Open Diagnostics to see the log." if error
-                      else "Create a device or pick one from the library to start Android." if not active
+                      else "Make a device, start it, then drop in an APK." if not active
                       else "Install FFmpeg to see Android." if not self.display.ffmpeg
                       else (session.error if session and session.error else f"Elapsed · {elapsed:.1f} s"))
             step = 3 if serial else 2 if self.studio.launching and self.studio.ready else 1
@@ -996,7 +998,7 @@ class Window(Gtk.ApplicationWindow):
         return False
 
     def draw(self, widget, cr):
-        background = (0, 0, 0) if self.full else (.067, .094, .153)
+        background = (0, 0, 0) if self.full else self.screen_rgb
         cr.set_source_rgb(*background)
         cr.paint()
         if self.pixbuf is None:
@@ -1198,10 +1200,33 @@ class Application(Gtk.Application):
         mark = logo_pixbuf(128)
         if mark:
             Gtk.Window.set_default_icon(mark)
-        provider = Gtk.CssProvider()
-        provider.load_from_path(str(ASSETS / "desktop.css"))
-        Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), provider,
+        self.css = Gtk.CssProvider()
+        Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), self.css,
                                                 Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        self.apply_theme()
+        settings = Gtk.Settings.get_default()
+        for name in ("gtk-theme-name", "gtk-application-prefer-dark-theme"):
+            settings.connect(f"notify::{name}", lambda *_: self.apply_theme())
+        self.interface = None
+        source = Gio.SettingsSchemaSource.get_default()
+        if source and source.lookup("org.gnome.desktop.interface", True):
+            self.interface = Gio.Settings.new("org.gnome.desktop.interface")
+            self.interface.connect("changed::color-scheme", lambda *_: self.apply_theme())
+            self.apply_theme()
+
+    def apply_theme(self):
+        settings = Gtk.Settings.get_default()
+        scheme = self.interface.get_string("color-scheme") if getattr(self, "interface", None) else ""
+        theme = theme_module.choose_theme(
+            theme_module.requested_theme(), scheme,
+            settings.get_property("gtk-application-prefer-dark-theme"),
+            settings.get_property("gtk-theme-name") or "")
+        self.css.load_from_data(theme_module.stylesheet(theme).encode())
+        screen = theme_module.tokens(theme)["pd_screen"]
+        Window.screen_rgb = tuple(int(screen[i:i + 2], 16) / 255 for i in (1, 3, 5))
+        for window in self.get_windows():
+            if hasattr(window, "canvas"):
+                window.canvas.queue_draw()
 
     def do_activate(self):
         if self.window is None:

@@ -1,0 +1,16 @@
+/* Light: warm paper neutrals with an ink-blue accent. */
+@define-color pd_bg #f5f2ed;
+@define-color pd_surface #faf8f4;
+@define-color pd_raised #ffffff;
+@define-color pd_border #e0d9ce;
+@define-color pd_text #2a2622;
+@define-color pd_muted #6b6359;
+@define-color pd_accent #34509b;
+@define-color pd_on_accent #ffffff;
+@define-color pd_screen #171614;
+@define-color pd_screen_text #e9e4db;
+@define-color pd_screen_muted #a59d91;
+@define-color pd_screen_accent #a9bdf2;
+@define-color pd_ok #2f7d4f;
+@define-color pd_warn #94600c;
+@define-color pd_danger #b3412f;

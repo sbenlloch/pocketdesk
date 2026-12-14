@@ -1,0 +1,16 @@
+/* Dark: warm charcoal neutrals with a lifted ink-blue accent. */
+@define-color pd_bg #1b1a18;
+@define-color pd_surface #21201d;
+@define-color pd_raised #2a2825;
+@define-color pd_border #38352f;
+@define-color pd_text #ece7df;
+@define-color pd_muted #a39b8f;
+@define-color pd_accent #a9bdf2;
+@define-color pd_on_accent #14192b;
+@define-color pd_screen #121110;
+@define-color pd_screen_text #e9e4db;
+@define-color pd_screen_muted #a59d91;
+@define-color pd_screen_accent #a9bdf2;
+@define-color pd_ok #7cc38e;
+@define-color pd_warn #e0b25a;
+@define-color pd_danger #ec8a7a;
