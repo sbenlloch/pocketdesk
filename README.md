@@ -6,7 +6,18 @@
 
 **Your Android apps, on your Linux desk.**
 
-Run real Android in its own window, keep every login and file between sessions, and launch your apps from the Linux menu.
+Run real Android in a window of its own, with no account, no cloud and no telemetry from Pocketdesk. Your logins and files stay between sessions.
+
+<p>
+  <a href="LICENSE"><img alt="Licence: AGPL-3.0" src="https://img.shields.io/github/license/sbenlloch/pocketdesk?label=licence"></a>
+  <a href="https://github.com/sbenlloch/pocketdesk/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/sbenlloch/pocketdesk"></a>
+  <a href="https://github.com/sbenlloch/pocketdesk/actions/workflows/checks.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/sbenlloch/pocketdesk/checks.yml?branch=main&label=CI"></a>
+  <img alt="Platform: Ubuntu 20.04 to 26.04" src="https://img.shields.io/badge/platform-Ubuntu%2020.04%20%E2%80%93%2026.04-E95420">
+  <img alt="Frontend: GTK 3" src="https://img.shields.io/badge/frontend-GTK%203-4a86cf">
+  <img alt="Engine: Android Emulator with KVM" src="https://img.shields.io/badge/engine-Android%20Emulator%20%C2%B7%20KVM-34509b">
+  <img alt="Python 3.8 or newer" src="https://img.shields.io/badge/python-3.8%2B-3776ab">
+  <img alt="Telemetry: none" src="https://img.shields.io/badge/telemetry-none-2f7d4f">
+</p>
 
 [Install](#install) · [Quick start](#quick-start) · [Usage guide](docs/usage.md) · [Licence](#licence)
 
@@ -39,6 +50,16 @@ Pixel 8 profile, Android 14 (API 34), KVM, 20-thread desktop CPU. Your numbers w
 | Resume and open an app (until Android starts the app) | ≈ 3.3 s |
 
 Data written before closing survives both a resume and a forced cold boot. This is covered by an end-to-end test (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+## Under the hood
+
+| | |
+| --- | --- |
+| **Host** | Linux x86_64 with KVM, Ubuntu 20.04 to 26.04 (any distribution with Python 3.8+ and GTK 3 works from source) |
+| **Guest** | Android 14 (API 34) x86_64 images by default; other API levels through the SDK |
+| **Frontend** | GTK 3 in Python, with a light and a dark theme that follow your system |
+| **Engine** | The official Android Emulator (QEMU), downloaded from Google with `pocketdesk-setup-sdk` |
+| **Licence** | AGPL-3.0, with a [commercial licence](COMMERCIAL.md) for use without its obligations |
 
 ## A look inside
 
