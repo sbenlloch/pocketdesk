@@ -1,0 +1,54 @@
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install lint tool
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq pyflakes3
+      - name: Lint
+        run: pyflakes3 desktop.py pocketdesk tests
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Check entry points and syntax
+        run: |
+          python3 -m pocketdesk --help
+          python3 -m compileall -q desktop.py pocketdesk tests
+          sh -n packaging/install.sh packaging/uninstall.sh
+
+  deb:
+    needs: checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build package
+        run: packaging/deb/build.sh dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pocketdesk-deb
+          path: dist/*.deb
+          if-no-files-found: error
+
+  install:
+    needs: deb
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        release: ["20.04", "22.04", "24.04", "26.04"]
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: pocketdesk-deb
+          path: dist
+      - name: Install and smoke-test on Ubuntu ${{ matrix.release }}
+        run: packaging/deb/verify-in-container.sh ubuntu:${{ matrix.release }}
