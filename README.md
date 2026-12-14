@@ -57,7 +57,7 @@ Data written before closing survives both a resume and a forced cold boot. This 
 ### Ubuntu 20.04, 22.04, 24.04 and 26.04 (.deb)
 
 ```bash
-sudo apt install ./pocketdesk_1.0.0_all.deb
+sudo apt install ./pocketdesk_1.1.0_all.deb
 pocketdesk-setup-sdk     # downloads the Android SDK pieces; you accept Google's licences
 pocketdesk
 ```

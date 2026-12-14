@@ -1,11 +1,14 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 - 2026-12-14
 
 ### Design
 - A calmer, more human look: warm paper and charcoal neutrals, one ink-blue accent, flat surfaces and thin lines instead of gradients and glow.
 - Light and dark themes that follow the system setting (or `POCKETDESK_THEME=light|dark`), with contrast checked in tests.
 - Quieter welcome screen, plain list selection and new logo.
+
+### Packaging
+- The `.deb` ships the theme files and keeps launchers in the user's menu, not in the install directory.
 
 ## 1.0.0 - 2026-12-14
 

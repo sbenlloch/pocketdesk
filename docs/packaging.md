@@ -16,7 +16,7 @@ The package is architecture-independent. The Android SDK helper supports x86_64 
 ## Option 1: Debian package
 
 ```bash
-sudo apt install ./pocketdesk_1.0.0_all.deb
+sudo apt install ./pocketdesk_1.1.0_all.deb
 pocketdesk-setup-sdk     # Command-line Tools, Emulator, Platform-Tools, Build-Tools, Android 14 image
 pocketdesk --check
 pocketdesk
