@@ -1,0 +1,11 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: pocketdesk
+Source: https://github.com/sbenlloch/pocketdesk
+
+Files: *
+Copyright: 2026 Pocketdesk contributors
+License: AGPL-3 or Commercial
+ Pocketdesk is dual-licensed. The open-source licence is the GNU Affero
+ General Public License, version 3. The full text is installed as
+ /usr/share/doc/pocketdesk/LICENSE. A commercial licence is described in
+ /usr/share/doc/pocketdesk/COMMERCIAL.md.

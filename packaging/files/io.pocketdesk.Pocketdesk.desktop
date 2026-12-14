@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Pocketdesk
+Comment=Run Android and manage APK apps
+Exec=pocketdesk
+Icon=io.pocketdesk.Pocketdesk
+Terminal=false
+Categories=System;Emulator;
+Keywords=android;apk;emulator;emulador;
+StartupWMClass=io.pocketdesk.Pocketdesk

@@ -1,0 +1,45 @@
+#!/bin/sh
+# Download the Android SDK pieces Pocketdesk needs into ~/Android/Sdk.
+# The licences are shown by Google's sdkmanager and must be accepted by you.
+set -eu
+
+sdk=${ANDROID_HOME:-$HOME/Android/Sdk}
+api=${POCKETDESK_API:-34}
+tools_zip=commandlinetools-linux-11076708_latest.zip
+tools_url=https://dl.google.com/android/repository/$tools_zip
+
+case $(uname -m) in
+    x86_64) abi=x86_64 ;;
+    *) echo "Only x86_64 hosts are supported by this helper." >&2; exit 1 ;;
+esac
+for tool in curl unzip java; do
+    command -v "$tool" >/dev/null 2>&1 || {
+        echo "Missing '$tool'. Run: sudo apt install curl unzip openjdk-17-jre-headless" >&2
+        exit 1
+    }
+done
+java_major=$(java -version 2>&1 | sed -n 's/.*version "\([0-9]*\).*/\1/p' | head -n 1)
+if [ "${java_major:-0}" -lt 17 ]; then
+    echo "Java 17 or newer is required (found ${java_major:-none})." >&2
+    echo "Run: sudo apt install openjdk-17-jre-headless" >&2
+    exit 1
+fi
+
+mkdir -p "$sdk"
+manager=$sdk/cmdline-tools/latest/bin/sdkmanager
+if [ ! -x "$manager" ]; then
+    work=$(mktemp -d)
+    trap 'rm -rf "$work"' EXIT
+    echo "Downloading Command-line Tools from dl.google.com ..."
+    curl -fL --progress-bar -o "$work/$tools_zip" "$tools_url"
+    unzip -q "$work/$tools_zip" -d "$work"
+    mkdir -p "$sdk/cmdline-tools"
+    rm -rf "$sdk/cmdline-tools/latest"
+    mv "$work/cmdline-tools" "$sdk/cmdline-tools/latest"
+fi
+
+echo "Review and accept the Android SDK licences:"
+"$manager" --sdk_root="$sdk" --licenses
+"$manager" --sdk_root="$sdk" "platform-tools" "emulator" \
+    "build-tools;$api.0.0" "system-images;android-$api;google_apis;$abi"
+echo "Done. Check the result with: pocketdesk --check"

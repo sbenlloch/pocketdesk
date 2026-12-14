@@ -1,0 +1,3 @@
+#!/bin/sh
+# Start Pocketdesk from the system installation.
+exec /usr/bin/python3 /usr/lib/pocketdesk/desktop.py "$@"
