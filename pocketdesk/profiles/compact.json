@@ -1,0 +1,9 @@
+{
+  "id": "compact",
+  "name": "Compact phone",
+  "category": "Phones",
+  "width": 720,
+  "height": 1280,
+  "dpi": 320,
+  "defaultOrientation": "portrait"
+}

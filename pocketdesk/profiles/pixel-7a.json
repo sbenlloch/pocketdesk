@@ -1,0 +1,9 @@
+{
+  "id": "pixel-7a",
+  "name": "Google Pixel 7a",
+  "category": "Phones",
+  "width": 1080,
+  "height": 2400,
+  "dpi": 420,
+  "defaultOrientation": "portrait"
+}

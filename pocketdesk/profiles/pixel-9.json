@@ -1,0 +1,9 @@
+{
+  "id": "pixel-9",
+  "name": "Google Pixel 9",
+  "category": "Phones",
+  "width": 1080,
+  "height": 2424,
+  "dpi": 422,
+  "defaultOrientation": "portrait"
+}

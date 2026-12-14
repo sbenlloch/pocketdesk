@@ -1,0 +1,9 @@
+{
+  "id": "redmi-note-13",
+  "name": "Xiaomi Redmi Note 13",
+  "category": "Phones",
+  "width": 1080,
+  "height": 2400,
+  "dpi": 395,
+  "defaultOrientation": "portrait"
+}

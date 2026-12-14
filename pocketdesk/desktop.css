@@ -1,0 +1,200 @@
+/* Pocketdesk theme: midnight surfaces, indigo to teal accent. */
+#pocketdesk {
+  background: #0d1220;
+  color: #e8ecfa;
+}
+#pocketdesk label { color: #e8ecfa; }
+#pocketdesk .muted, #pocketdesk .engine-status { color: #8e9ab8; font-size: 12px; }
+#pocketdesk .engine-status { padding: 4px 0 8px; }
+
+/* Header */
+#pocketdesk headerbar {
+  background: #0d1220;
+  color: #e8ecfa;
+  border-bottom: 1px solid #1f2842;
+  box-shadow: none;
+  padding: 8px 12px;
+}
+#pocketdesk headerbar .title { font-weight: 800; letter-spacing: .3px; color: #ffffff; }
+#pocketdesk headerbar .subtitle { color: #8e9ab8; font-size: 11px; }
+#pocketdesk headerbar button { background-color: #161d33; }
+
+/* Panels */
+#pocketdesk .sidebar, #pocketdesk .inspector { background: #0d1220; padding: 16px; }
+#pocketdesk .inspector { border-left: 1px solid #1f2842; }
+#pocketdesk .inspector stack,
+#pocketdesk .inspector viewport,
+#pocketdesk .inspector scrolledwindow {
+  background-color: #0d1220;
+  background-image: none;
+}
+#pocketdesk .section-title {
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  color: #8e9ab8;
+}
+#pocketdesk .statusbar {
+  background: #0a0e1a;
+  border-top: 1px solid #1f2842;
+  color: #8e9ab8;
+  padding: 7px 16px;
+  font-size: 12px;
+}
+#pocketdesk .toolbar { padding: 10px; }
+
+/* Lists */
+#pocketdesk list {
+  background: transparent;
+  color: #e8ecfa;
+  border: 0;
+}
+#pocketdesk row {
+  background: #141b2f;
+  border: 1px solid #1f2842;
+  border-radius: 10px;
+  margin: 0 0 6px 0;
+}
+#pocketdesk row:hover { background: #1a2340; border-color: #2c3a63; }
+#pocketdesk row:selected {
+  background: #1b2750;
+  border-color: #6d7cff;
+  box-shadow: inset 3px 0 0 #2dd4bf;
+  color: #ffffff;
+}
+#pocketdesk row:selected label { color: #ffffff; }
+#pocketdesk .item { padding: 10px 12px; }
+#pocketdesk .inspector-list list { padding: 0; }
+#pocketdesk .empty-card {
+  background-color: #141b2f;
+  border: 1px dashed #2c3a63;
+  border-radius: 12px;
+  padding: 16px;
+}
+#pocketdesk .empty-card image { color: #7c8cff; }
+
+/* Buttons */
+#pocketdesk button {
+  background-image: none;
+  background-color: #161d33;
+  border: 1px solid #26314f;
+  border-radius: 9px;
+  color: #e8ecfa;
+  box-shadow: none;
+  text-shadow: none;
+  min-height: 30px;
+}
+#pocketdesk button:hover { background-color: #1e2848; border-color: #3a4a7a; }
+#pocketdesk button:active { background-color: #121933; }
+#pocketdesk button:disabled { background-color: #11172a; color: #5b6685; border-color: #1b2340; }
+#pocketdesk button.suggested-action {
+  background-image: linear-gradient(135deg, #6d7cff, #2dd4bf);
+  background-color: #6d7cff;
+  border: 0;
+  color: #08101f;
+  font-weight: 800;
+}
+#pocketdesk button.suggested-action:hover { background-image: linear-gradient(135deg, #8290ff, #4ae0cd); }
+#pocketdesk button.suggested-action:disabled { background-image: none; background-color: #1b2340; color: #5b6685; }
+#pocketdesk .inspector-tabs button {
+  background-color: #11172a;
+  border-color: #1f2842;
+  color: #8e9ab8;
+  padding: 1px 6px;
+}
+#pocketdesk .inspector-tabs button:checked {
+  background-color: #1b2750;
+  border-color: #6d7cff;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+/* Android screen */
+#pocketdesk .screen { background: #080b15; color: #dbe3f4; }
+#pocketdesk .screen button { background-color: #141b2f; border-color: #26314f; color: #e8ecfa; }
+#pocketdesk .screen button:hover { background-color: #1e2848; }
+#pocketdesk .screen button:disabled { background-color: #0f1527; color: #5b6685; }
+#pocketdesk .display-title { color: #ffffff; font-size: 26px; font-weight: 800; }
+.microphone-indicator {
+  margin: 12px;
+  padding: 7px;
+  border-radius: 12px;
+  background: #2dd4bf;
+  color: #08101f;
+}
+
+/* Welcome and boot card */
+.startup-card {
+  min-width: 340px;
+  padding: 32px 40px;
+  border: 1px solid #26314f;
+  border-radius: 24px;
+  background: #121a30;
+  color: #d3def3;
+}
+.startup-card label { color: #d3def3; }
+.startup-card .display-title { color: #ffffff; }
+.startup-card spinner { color: #2dd4bf; }
+.startup-card progressbar trough {
+  min-height: 5px;
+  border: 0;
+  border-radius: 3px;
+  background: #1f2842;
+}
+.startup-card progressbar progress {
+  min-height: 5px;
+  border: 0;
+  border-radius: 3px;
+  background-image: linear-gradient(90deg, #6d7cff, #2dd4bf);
+}
+.welcome-step { padding: 4px 0; }
+.step-number {
+  min-width: 24px;
+  min-height: 24px;
+  border-radius: 12px;
+  background-image: linear-gradient(135deg, #6d7cff, #2dd4bf);
+  color: #08101f;
+  font-weight: 800;
+}
+
+/* Popovers and dialogs share the same midnight look, whatever the system theme */
+dialog, dialog.background, messagedialog, messagedialog.background,
+popover, popover.background {
+  background-color: #121a30;
+  color: #e8ecfa;
+  border-color: #26314f;
+  border-radius: 14px;
+}
+dialog label, messagedialog label, popover label { color: #e8ecfa; }
+dialog .dim-label, messagedialog .dim-label { color: #8e9ab8; }
+dialog button, messagedialog button, popover button {
+  background-image: none;
+  background-color: #161d33;
+  border: 1px solid #26314f;
+  border-radius: 9px;
+  color: #e8ecfa;
+  box-shadow: none;
+  text-shadow: none;
+}
+dialog button:hover, messagedialog button:hover, popover button:hover { background-color: #1e2848; }
+dialog button:disabled, popover button:disabled { background-color: #11172a; color: #5b6685; }
+dialog button.suggested-action, messagedialog button.suggested-action {
+  background-image: linear-gradient(135deg, #6d7cff, #2dd4bf);
+  border: 0;
+  color: #08101f;
+  font-weight: 800;
+}
+dialog entry, popover entry, dialog combobox button, popover combobox button {
+  background-color: #0d1220;
+  background-image: none;
+  border: 1px solid #26314f;
+  border-radius: 9px;
+  color: #e8ecfa;
+}
+dialog entry:focus, popover entry:focus { border-color: #6d7cff; }
+popover scale trough { background-color: #1f2842; }
+popover scale highlight { background-image: linear-gradient(90deg, #6d7cff, #2dd4bf); }
+popover scale slider { background-color: #e8ecfa; border-color: #e8ecfa; }
+popover check, dialog check { background-color: #0d1220; border-color: #3a4a7a; }
+popover check:checked, dialog check:checked { background-image: linear-gradient(135deg, #6d7cff, #2dd4bf); border-color: #2dd4bf; color: #08101f; }
+.dialog-content, .menu-content { padding: 12px; }

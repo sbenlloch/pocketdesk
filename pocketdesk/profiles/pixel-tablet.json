@@ -1,0 +1,9 @@
+{
+  "id": "pixel-tablet",
+  "name": "Google Pixel Tablet",
+  "category": "Tablets",
+  "width": 1600,
+  "height": 2560,
+  "dpi": 275,
+  "defaultOrientation": "landscape"
+}

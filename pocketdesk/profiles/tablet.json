@@ -1,0 +1,9 @@
+{
+  "id": "tablet",
+  "name": "7-inch tablet",
+  "category": "Tablets",
+  "width": 1200,
+  "height": 1920,
+  "dpi": 240,
+  "defaultOrientation": "landscape"
+}

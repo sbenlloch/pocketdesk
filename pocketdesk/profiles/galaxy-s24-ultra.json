@@ -1,0 +1,9 @@
+{
+  "id": "galaxy-s24-ultra",
+  "name": "Samsung Galaxy S24 Ultra",
+  "category": "Phones",
+  "width": 1440,
+  "height": 3120,
+  "dpi": 500,
+  "defaultOrientation": "portrait"
+}

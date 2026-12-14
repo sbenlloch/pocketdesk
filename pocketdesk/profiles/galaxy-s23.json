@@ -1,0 +1,9 @@
+{
+  "id": "galaxy-s23",
+  "name": "Samsung Galaxy S23",
+  "category": "Phones",
+  "width": 1080,
+  "height": 2340,
+  "dpi": 420,
+  "defaultOrientation": "portrait"
+}

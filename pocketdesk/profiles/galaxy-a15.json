@@ -1,0 +1,9 @@
+{
+  "id": "galaxy-a15",
+  "name": "Samsung Galaxy A15",
+  "category": "Phones",
+  "width": 1080,
+  "height": 2340,
+  "dpi": 390,
+  "defaultOrientation": "portrait"
+}

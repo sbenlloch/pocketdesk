@@ -1,0 +1,9 @@
+{
+  "id": "mid-range",
+  "name": "Phone 20:9",
+  "category": "Phones",
+  "width": 1080,
+  "height": 2400,
+  "dpi": 420,
+  "defaultOrientation": "portrait"
+}

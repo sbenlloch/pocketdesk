@@ -1,0 +1,9 @@
+{
+  "id": "pixel-8a",
+  "name": "Google Pixel 8a",
+  "category": "Phones",
+  "width": 1080,
+  "height": 2400,
+  "dpi": 440,
+  "defaultOrientation": "portrait"
+}

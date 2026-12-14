@@ -1,0 +1,9 @@
+{
+  "id": "pixel-4a",
+  "name": "Google Pixel 4a",
+  "category": "Phones",
+  "width": 1080,
+  "height": 2340,
+  "dpi": 440,
+  "defaultOrientation": "portrait"
+}

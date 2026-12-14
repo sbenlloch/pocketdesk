@@ -1,0 +1,9 @@
+{
+  "id": "galaxy-tab-a9",
+  "name": "Samsung Galaxy Tab A9",
+  "category": "Tablets",
+  "width": 800,
+  "height": 1340,
+  "dpi": 180,
+  "defaultOrientation": "landscape"
+}

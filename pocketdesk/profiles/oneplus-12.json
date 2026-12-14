@@ -1,0 +1,9 @@
+{
+  "id": "oneplus-12",
+  "name": "OnePlus 12",
+  "category": "Phones",
+  "width": 1440,
+  "height": 3168,
+  "dpi": 510,
+  "defaultOrientation": "portrait"
+}
