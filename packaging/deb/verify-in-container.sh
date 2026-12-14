@@ -20,7 +20,7 @@ docker run --rm --name "pocketdesk-verify-$$" -v "$dist:/dist:ro" -e DEBIAN_FRON
     test -f /tmp/home/.local/share/applications/io.pocketdesk.Pocketdesk.desktop
     grep -q "^Exec=pocketdesk" /tmp/home/.local/share/applications/io.pocketdesk.Pocketdesk.desktop
     test -f /usr/share/applications/io.pocketdesk.Pocketdesk.desktop
-    test -f /usr/share/doc/pocketdesk/LICENSE
+    test -f /usr/share/doc/pocketdesk/copyright
     sh -n /usr/bin/pocketdesk-setup-sdk
     apt-get remove -y -qq pocketdesk >/dev/null
     test ! -e /usr/lib/pocketdesk
